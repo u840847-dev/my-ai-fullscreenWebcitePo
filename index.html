@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LARRY 慶豐</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#ffe3ec;--card:#fff;--fg:#3b2a30;--sub:#6b4a55;--accent:#a02a5c;--btn:#f3a1bb;--btnfg:#5a1030;--bar:#ffd3e1;--line:#f3a1bb;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1620;--card:#3a2230;--fg:#fbeaf0;--sub:#e3b9c8;--accent:#ff8fb5;--btn:#7d4059;--btnfg:#ffe9f1;--bar:#341c28;--line:#5a3346}}
+:root[data-theme="dark"]{--bg:#2a1620;--card:#3a2230;--fg:#fbeaf0;--sub:#e3b9c8;--accent:#ff8fb5;--btn:#7d4059;--btnfg:#ffe9f1;--bar:#341c28;--line:#5a3346}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:20px;line-height:1.6;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.page{position:fixed;inset:env(safe-area-inset-top,0px) 0 calc(80px + env(safe-area-inset-bottom,0px)) 0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:14px 16px 28px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;text-align:center}
+.page>*:first-child{margin-top:0}.page>*:last-child{margin-bottom:0}#p1 .hero{margin:0}
+.page.on{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.page.on{animation:none}}
+h1,h2{margin:0 0 10px;color:var(--accent);line-height:1.35}
+h2{font-size:1.45rem}
+.name{letter-spacing:.2em;color:var(--sub);font-weight:700;margin:0 0 14px}
+.motto{font-size:clamp(1.9rem,7.5vw,3.2rem);font-weight:900;margin:0 0 20px;max-width:16em}
+.motto span{display:block}
+.intro{max-width:22em;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border-radius:28px;background:var(--btn);color:var(--btnfg);font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.pair{display:grid;gap:12px;grid-template-columns:1fr 1fr;width:min(100%,900px);align-items:center}
+@media (max-width:560px){.pair{grid-template-columns:1fr;gap:8px}.pair img{max-height:30vh}}
+figure{margin:0;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+figure img{width:100%;height:auto;max-height:52vh;object-fit:contain;display:block;border-radius:10px}
+figcaption{font-size:.9rem;color:var(--sub);padding-top:4px}
+figcaption.nm{text-align:right;font-weight:900;font-size:1.1rem;padding:2px 6px 0 0}
+.grid{display:grid;gap:10px;width:min(100%,900px)}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.grid figure{padding:5px;border-radius:14px}.grid figure img{max-height:none}
+@media (max-width:560px){.g4{grid-template-columns:repeat(2,1fr)}.grid figure img{max-height:15vh}.g3 figure img{max-height:17vh}}
+.ph{color:var(--sub);font-size:1rem;margin-top:14px}
+.toc{list-style:none;margin:0;padding:0;width:min(100%,560px);display:grid;gap:8px}
+.tocbtn{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 18px;border-radius:16px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:700;text-align:left}
+.tocbtn b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--btn);color:var(--btnfg);align-items:center;justify-content:center;font-size:.95rem}
+nav.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bar);border-top:2px solid var(--line)}
+nav.bar button{min-height:56px;border-radius:16px;border:0;background:var(--btn);color:var(--btnfg);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+nav.bar button[disabled]{opacity:.35;cursor:default}
+nav.bar .mid{background:#fff3f7;color:#7a1f48;border:2px solid #f3a1bb;line-height:1.2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.bar .mid{background:#3a2230;color:#ffd3e1;border-color:#7d4059}}
+nav.bar .mid small{display:block;font-weight:400;color:var(--sub);font-size:.8rem}
+#p1{padding:0}
+.bgv{position:fixed;left:0;top:env(safe-area-inset-top,0px);width:100%;height:calc(100% - 80px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));object-fit:cover;z-index:0;background:#efe0d8}
+@media (max-height:680px){#p1 .motto{font-size:clamp(1.5rem,6vw,2.2rem);margin-bottom:12px}#p1 .intro{font-size:1rem;margin-bottom:14px}#p1 .hero{padding:10px 16px;margin-top:0}#p1 .hero .btn{min-height:56px}}
+.hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:min(calc(100% - 32px),560px);margin:14px 0;padding:22px 20px;background:transparent}
+.hero .name,.hero .motto,.hero .intro{text-shadow:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.8),0 0 28px rgba(255,255,255,.6)}.hero .name{color:#5a3040}.hero .motto{color:#8a1d4c}.hero .intro{color:#2a1a20}.hero .btn{background:rgba(243,161,187,.5);color:#4a0c28;border:2px solid rgba(160,42,92,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);text-shadow:0 0 6px rgba(255,255,255,.9)}
+.hero .snd{margin-top:12px;cursor:pointer;font-size:1rem}
+.page.top{justify-content:flex-start}
+.txt{width:min(100%,640px);text-align:left;margin:0}
+.txt p{margin:0 0 14px;line-height:1.85;background:var(--card);padding:14px 16px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.txt p.gain{background:transparent;box-shadow:none;border-top:2px solid var(--line);border-radius:0;padding:14px 4px 0;color:var(--accent);font-weight:700}
+.txt figure.love{width:min(56%,230px);margin:0 auto 12px}
+.txt figure.hat{width:min(46%,200px);margin:4px auto 0;background:transparent;box-shadow:none;padding:0}
+.vcard{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden;font:inherit}
+.vcard:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.vcard img{width:100%;height:auto;display:block}
+.vcard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.88);color:#a02a5c;font-size:24px;line-height:56px;text-align:center;padding-left:4px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#vbox{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(20,8,14,.93)}
+#vbox.on{display:flex}
+#vbox video{display:block;max-width:100%;max-height:calc(100% - 150px);background:#000;border-radius:10px}
+#vcap{color:#fff;font-weight:700;text-align:center;margin:0;max-width:30em}
+#vclose{min-height:56px;padding:0 34px;border-radius:28px;border:0;background:var(--btn);color:var(--btnfg);font:inherit;font-weight:700;cursor:pointer}
+.vids{width:min(100%,900px);align-items:start}
+.vids .vcard img{max-height:none}
+@media (max-width:560px){
+.vids{grid-template-columns:1fr;gap:12px}
+.vids figure.vf{display:flex;align-items:center;gap:14px;padding:8px}
+.vids .vcard{width:36%;flex:none}
+.vids figcaption{flex:1;text-align:left;font-size:1.05rem;font-weight:700;color:var(--fg);padding:0}
+}
+.grid.pg{grid-template-columns:repeat(3,1fr);align-items:start}
+.grid.pg figure img{max-height:30vh;height:auto;width:100%;object-fit:contain}
+.pbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;font:inherit}
+.pbtn:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){.grid.pg{grid-template-columns:repeat(2,1fr)}.grid.pg figure img{max-height:26vh}}
+#pbox{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(20,8,14,.95);cursor:pointer}
+#pbox.on{display:flex}
+#pbox .stage{flex:1;min-height:0;width:100%;display:flex}
+#pimg{width:100%;height:100%;object-fit:contain;border-radius:10px}
+#pcap{color:#fff;font-weight:700;text-align:center;margin:0;max-width:30em}
+#pclose{min-height:56px;padding:0 34px;border-radius:28px;border:0;background:var(--btn);color:var(--btnfg);font:inherit;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<section class="page" id="p1" data-title="首頁"><video id="bgv" class="bgv" src="assets/home.mp4" poster="assets/home-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+<div class="hero">
+<p class="name">LARRY 慶豐</p>
+<h1 class="motto"><span>把每天當做最後一天，</span><span>步步踏實做，</span><span>分秒不空過</span></h1>
+<p class="intro">七十三歲，台電核能電廠服務四十一年屆齡退休，現就讀慈濟30+大學資管系，在社區擔任志工，不斷持續學習（行有能力，利益眾生）</p>
+<a class="btn" href="#p2">進入目錄</a>
+<button id="snd" type="button" class="btn snd" aria-pressed="false">🔊 開聲音</button>
+</div>
+</section>
+<section class="page" id="p2" data-title="目錄"><h2>目錄</h2><ol class="toc"><li><a class="tocbtn" href="#p1"><b>1</b>首頁</a></li><li><a class="tocbtn" href="#p2"><b>2</b>目錄</a></li><li><a class="tocbtn" href="#p3"><b>3</b>動態對照：謝謝</a></li><li><a class="tocbtn" href="#p4"><b>4</b>靜態對照：收到</a></li><li><a class="tocbtn" href="#p5"><b>5</b>全螢幕對照：加油</a></li><li><a class="tocbtn" href="#p6"><b>6</b>白帽花環對照</a></li><li><a class="tocbtn" href="#p7"><b>7</b>紅圍巾對照</a></li><li><a class="tocbtn" href="#p8"><b>8</b>動態貼圖（一）</a></li><li><a class="tocbtn" href="#p9"><b>9</b>動態貼圖（二）</a></li><li><a class="tocbtn" href="#p10"><b>10</b>靜態貼圖（上）</a></li><li><a class="tocbtn" href="#p11"><b>11</b>靜態貼圖（下）</a></li><li><a class="tocbtn" href="#p12"><b>12</b>全螢幕貼圖</a></li><li><a class="tocbtn" href="#p13"><b>13</b>影展（一）</a></li><li><a class="tocbtn" href="#p14"><b>14</b>影展（二）</a></li><li><a class="tocbtn" href="#p15"><b>15</b>生活照（一）</a></li><li><a class="tocbtn" href="#p16"><b>16</b>生活照（二）</a></li><li><a class="tocbtn" href="#p17"><b>17</b>生活照（三）</a></li><li><a class="tocbtn" href="#p18"><b>18</b>創作初心</a></li><li><a class="tocbtn" href="#p19"><b>19</b>創作歷程</a></li><li><a class="tocbtn" href="#p20"><b>20</b>學習與成長</a></li></ol></section>
+<section class="page" id="p3" data-title="動態對照：謝謝"><h2>動態對照：謝謝</h2><div class="pair"><figure><img src="assets/p3-1.png" alt="Q 版謝謝（動態）"><figcaption>Q 版：謝謝（動態）</figcaption></figure><figure><img src="assets/p3-2.jpg" alt="舞蹈裝扮照"><figcaption>真人：舞蹈裝扮照</figcaption></figure></div></section>
+<section class="page" id="p4" data-title="靜態對照：收到"><h2>靜態對照：收到</h2><div class="pair"><figure><img src="assets/p4-1.png" alt="Q 版收到（靜態）"><figcaption>Q 版：收到（靜態）</figcaption></figure><figure><img src="assets/p4-2.jpg" alt="電腦教室照"><figcaption>真人：電腦教室照</figcaption></figure></div></section>
+<section class="page" id="p5" data-title="全螢幕對照：加油"><h2>全螢幕對照：加油</h2><div class="pair"><figure><img src="assets/p5-1.jpg" alt="Q 版加油（全螢幕）"><figcaption>Q 版：加油（全螢幕）</figcaption></figure><figure><img src="assets/p5-2.jpg" alt="划槳板照"><figcaption>真人：划槳板照</figcaption></figure></div></section>
+<section class="page" id="p6" data-title="白帽花環對照"><h2>白帽花環對照</h2><div class="pair"><figure><img src="assets/p6-1.png" alt="Q 版白帽花環"><figcaption>Q 版：白帽花環</figcaption></figure><figure><img src="assets/p6-2.jpg" alt="花帽走廊照"><figcaption>真人：花帽走廊照</figcaption></figure></div></section>
+<section class="page" id="p7" data-title="紅圍巾對照"><h2>紅圍巾對照</h2><div class="pair"><figure><img src="assets/p7-1.png" alt="Q 版紅圍巾"><figcaption>Q 版：紅圍巾</figcaption></figure><figure><img src="assets/p7-2.jpg" alt="紅花圍巾照"><figcaption>真人：紅花圍巾照</figcaption></figure></div></section>
+<section class="page" id="p8" data-title="動態貼圖（一）"><h2>動態貼圖（一）</h2><div class="grid g4"><figure><img src="assets/p8-1.png" alt="動態貼圖：愛你"><figcaption class="nm" style="color:#d6336c">愛你</figcaption></figure><figure><img src="assets/p8-2.png" alt="動態貼圖：恭喜"><figcaption class="nm" style="color:#e8590c">恭喜</figcaption></figure><figure><img src="assets/p8-3.png" alt="動態貼圖：謝謝"><figcaption class="nm" style="color:#7048c6">謝謝</figcaption></figure><figure><img src="assets/p8-4.png" alt="動態貼圖：加油"><figcaption class="nm" style="color:#e8590c">加油</figcaption></figure><figure><img src="assets/p8-5.png" alt="動態貼圖：好久不見"><figcaption class="nm" style="color:#1c7ed6">好久不見</figcaption></figure><figure><img src="assets/p8-6.png" alt="動態貼圖：真的假的"><figcaption class="nm" style="color:#d6336c">真的假的</figcaption></figure><figure><img src="assets/p8-7.png" alt="動態貼圖：哈哈哈"><figcaption class="nm" style="color:#7048c6">哈哈哈</figcaption></figure><figure><img src="assets/p8-8.png" alt="動態貼圖：保重"><figcaption class="nm" style="color:#1c7ed6">保重</figcaption></figure></div></section>
+<section class="page" id="p9" data-title="動態貼圖（二）"><h2>動態貼圖（二）</h2><div class="grid g4"><figure><img src="assets/p9-1.png" alt="動態貼圖（二）：第1張"></figure><figure><img src="assets/p9-2.png" alt="動態貼圖（二）：第2張"></figure><figure><img src="assets/p9-3.png" alt="動態貼圖（二）：第3張"></figure><figure><img src="assets/p9-4.png" alt="動態貼圖（二）：第4張"></figure><figure><img src="assets/p9-5.png" alt="動態貼圖（二）：第5張"></figure><figure><img src="assets/p9-6.png" alt="動態貼圖（二）：第6張"></figure><figure><img src="assets/p9-7.png" alt="動態貼圖（二）：第7張"></figure><figure><img src="assets/p9-8.png" alt="動態貼圖（二）：第8張"></figure></div></section>
+<section class="page" id="p10" data-title="靜態貼圖（上）"><h2>靜態貼圖（上）</h2><div class="grid g3"><figure><img src="assets/p10-1.png" alt="貼圖1"></figure><figure><img src="assets/p10-2.png" alt="貼圖2"></figure><figure><img src="assets/p10-3.png" alt="貼圖3"></figure><figure><img src="assets/p10-4.png" alt="貼圖4"></figure><figure><img src="assets/p10-5.png" alt="貼圖5"></figure><figure><img src="assets/p10-6.png" alt="貼圖6"></figure><figure><img src="assets/p10-7.png" alt="貼圖7"></figure><figure><img src="assets/p10-8.png" alt="貼圖8"></figure><figure><img src="assets/p10-9.png" alt="貼圖9"></figure></div></section>
+<section class="page" id="p11" data-title="靜態貼圖（下）"><h2>靜態貼圖（下）</h2><div class="grid g3"><figure><img src="assets/p11-1.png" alt="貼圖1"></figure><figure><img src="assets/p11-2.png" alt="貼圖2"></figure><figure><img src="assets/p11-3.png" alt="貼圖3"></figure><figure><img src="assets/p11-4.png" alt="貼圖4"></figure><figure><img src="assets/p11-5.png" alt="貼圖5"></figure><figure><img src="assets/p11-6.png" alt="貼圖6"></figure><figure><img src="assets/p11-7.png" alt="貼圖7"></figure><figure><img src="assets/p11-8.png" alt="貼圖8"></figure></div></section>
+<section class="page" id="p12" data-title="全螢幕貼圖"><h2>全螢幕貼圖</h2><div class="grid g4"><figure><img src="assets/p12-1.jpg" alt="貼圖1"></figure><figure><img src="assets/p12-2.jpg" alt="貼圖2"></figure><figure><img src="assets/p12-3.jpg" alt="貼圖3"></figure><figure><img src="assets/p12-4.jpg" alt="貼圖4"></figure><figure><img src="assets/p12-5.jpg" alt="貼圖5"></figure><figure><img src="assets/p12-6.jpg" alt="貼圖6"></figure><figure><img src="assets/p12-7.jpg" alt="貼圖7"></figure><figure><img src="assets/p12-8.jpg" alt="貼圖8"></figure></div></section>
+<section class="page" id="p13" data-title="影展（一）"><h2>影展（一）</h2><div class="grid g3 vids"><figure class="vf"><button type="button" class="vcard" data-v="1" aria-label="播放影片：花牆前的舞蹈"><img src="assets/video-1-poster.jpg" alt="花牆前的舞蹈"><span class="play" aria-hidden="true">▶</span></button><figcaption>花牆前的舞蹈</figcaption></figure><figure class="vf"><button type="button" class="vcard" data-v="2" aria-label="播放影片：藍天花海的疊影舞蹈"><img src="assets/video-2-poster.jpg" alt="藍天花海的疊影舞蹈"><span class="play" aria-hidden="true">▶</span></button><figcaption>藍天花海的疊影舞蹈</figcaption></figure><figure class="vf"><button type="button" class="vcard" data-v="3" aria-label="播放影片：粉紅扇子與花瓣"><img src="assets/video-3-poster.jpg" alt="粉紅扇子與花瓣"><span class="play" aria-hidden="true">▶</span></button><figcaption>粉紅扇子與花瓣</figcaption></figure></div><p class="ph">點一下封面，就可以看影片。</p></section>
+<section class="page" id="p14" data-title="影展（二）"><h2>影展（二）</h2><div class="grid g3 vids"><figure class="vf"><button type="button" class="vcard" data-v="4" aria-label="播放影片：加拿大黃刀鎮看極光，影片是白天的雪地行程"><img src="assets/video-4-poster.jpg" alt="加拿大黃刀鎮看極光，影片是白天的雪地行程"><span class="play" aria-hidden="true">▶</span></button><figcaption>加拿大黃刀鎮看極光，影片是白天的雪地行程</figcaption></figure><figure class="vf"><button type="button" class="vcard" data-v="5" aria-label="播放影片：花蓮中正體育館，山前山後百花開的扇子舞"><img src="assets/video-5-poster.jpg" alt="花蓮中正體育館，山前山後百花開的扇子舞"><span class="play" aria-hidden="true">▶</span></button><figcaption>花蓮中正體育館，山前山後百花開的扇子舞</figcaption></figure><figure class="vf"><button type="button" class="vcard" data-v="6" aria-label="播放影片：鄉情逸趣"><img src="assets/video-6-poster.jpg" alt="鄉情逸趣"><span class="play" aria-hidden="true">▶</span></button><figcaption>鄉情逸趣</figcaption></figure></div><p class="ph">點一下封面，就可以看影片。</p></section>
+<section class="page" id="p15" data-title="生活照（一）"><h2>生活照（一）</h2><div class="grid pg"><figure><button type="button" class="pbtn" aria-label="放大看：划槳板照"><img src="assets/p14-2.jpg" alt="划槳板照"></button><figcaption>划槳板照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：紅花圍巾照"><img src="assets/p14-3.jpg" alt="紅花圍巾照"></button><figcaption>紅花圍巾照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：花帽走廊照"><img src="assets/p14-4.jpg" alt="花帽走廊照"></button><figcaption>花帽走廊照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：海豚之戀畫作"><img src="assets/p14-6.jpg" alt="海豚之戀畫作"></button><figcaption>海豚之戀畫作</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：舞蹈裝扮照"><img src="assets/p15-1.jpg" alt="舞蹈裝扮照"></button><figcaption>舞蹈裝扮照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：斗笠花帽照"><img src="assets/p15-2.jpg" alt="斗笠花帽照"></button><figcaption>斗笠花帽照</figcaption></figure></div><p class="ph">點一下照片，可以看大圖；看完按「返回」。</p></section><section class="page" id="p16" data-title="生活照（二）"><h2>生活照（二）</h2><div class="grid pg"><figure><button type="button" class="pbtn" aria-label="放大看：旅遊背景照"><img src="assets/p15-3.jpg" alt="旅遊背景照"></button><figcaption>旅遊背景照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：頭上停鳥照"><img src="assets/p15-4.jpg" alt="頭上停鳥照"></button><figcaption>頭上停鳥照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：電腦教室照"><img src="assets/p15-5.jpg" alt="電腦教室照"></button><figcaption>電腦教室照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：舞台頭飾照"><img src="assets/p14-1.jpg" alt="舞台頭飾照"></button><figcaption>舞台頭飾照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：藍頭巾綠衣照"><img src="assets/p14-5.jpg" alt="藍頭巾綠衣照"></button><figcaption>藍頭巾綠衣照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：社區工作發展評鑑合照"><img src="assets/p15-6.jpg" alt="社區工作發展評鑑合照"></button><figcaption>社區工作發展評鑑合照</figcaption></figure></div><p class="ph">點一下照片，可以看大圖；看完按「返回」。</p></section><section class="page" id="p17" data-title="生活照（三）"><h2>生活照（三）</h2><div class="grid pg"><figure><button type="button" class="pbtn" aria-label="放大看：聖誕樹前照"><img src="assets/p16-1.jpg" alt="聖誕樹前照"></button><figcaption>聖誕樹前照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：花蓮北濱海上划獨木舟照"><img src="assets/p16-2.jpg" alt="花蓮北濱海上划獨木舟照"></button><figcaption>花蓮北濱海上划獨木舟照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：海邊划槳上岸照"><img src="assets/p16-3.jpg" alt="海邊划槳上岸照"></button><figcaption>海邊划槳上岸照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：會議室自拍照"><img src="assets/p16-4.jpg" alt="會議室自拍照"></button><figcaption>會議室自拍照</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：社區成果展民俗舞蹈"><img src="assets/p16-5.jpg" alt="社區成果展民俗舞蹈"></button><figcaption>社區成果展民俗舞蹈</figcaption></figure><figure><button type="button" class="pbtn" aria-label="放大看：慈濟大學校慶運動會海報"><img src="assets/p16-6.jpg" alt="慈濟大學校慶運動會海報"></button><figcaption>慈濟大學校慶運動會海報</figcaption></figure></div><p class="ph">點一下照片，可以看大圖；看完按「返回」。</p></section>
+<section class="page top" id="p18" data-title="創作初心"><h2>創作初心</h2><div class="txt"><p>希望把自己的形象變成可愛的 Q 版角色，透過 AI 創作專屬貼圖，讓日常溝通更生動有趣，也留下屬於自己的創意作品。</p><p>選擇自己作為貼圖主角，是希望將個人特色融入創作，打造獨一無二的專屬角色，讓貼圖更有紀念價值，也更能代表自己。</p><p>希望透過可愛又生動的貼圖，傳遞愛、關懷、感謝與祝福，讓每一次聊天都充滿歡樂與溫度，為身邊的人帶來正能量！</p><figure class="hat"><img id="scarfimg" alt="圍紅圍巾的 Q 版動態貼圖"></figure></div></section>
+<section class="page top" id="p19" data-title="創作歷程"><h2>創作歷程</h2><div class="txt"><p>從靜態到動態，再到全螢幕動畫，讓我體驗到 AI 創作的多元可能，也感受到科技結合創意所帶來的樂趣與成就感！</p><p>最大的挑戰是維持角色的一致性和畫面的連貫性，我透過不斷修改提詞、反覆生成與調整，運用 AI 解決問題，也提升了自己的創作能力。</p><figure class="love"><img id="loveimg" alt="愛你貼圖"><figcaption class="nm" style="color:#d6336c">愛你</figcaption></figure><p>我的創作巧思是安排愛心從少到多、逐漸出現，再慢慢散開，讓畫面有連續變化的感覺，不只是單純放上一個愛心圖案。</p></div></section>
+<section class="page top" id="p20" data-title="學習與成長"><h2>學習與成長</h2><div class="txt"><p>最重要的是，我學會遇到不理想的成果時，不要輕易放棄，而是透過修改指令、反覆嘗試和調整來解決問題。我也體會到 AI 是創作的好幫手，但真正的創意和想法仍然來自自己。</p><p>我現在還在持續學習影片剪輯，也在學怎麼找出好的構圖。遠景、中景、近景這三種畫面要怎麼運用，我一邊學，一邊拿來製作自己的影片。</p><p class="gain">這次創作讓我最大的收穫，是學會運用 AI 將自己的想法轉化成實際作品。</p><figure class="hat"><img id="hatimg" alt="戴白帽的 Q 版動態貼圖"></figure></div></section>
+<div id="vbox" role="dialog" aria-modal="true" aria-label="影片播放"><video id="vplayer" controls playsinline preload="none"></video><p id="vcap"></p><button id="vclose" type="button">✕ 關閉影片</button></div>
+<div id="pbox" role="dialog" aria-modal="true" aria-label="放大照片"><div class="stage"><img id="pimg" alt=""></div><p id="pcap"></p><button id="pclose" type="button">↩ 返回</button></div>
+<nav class="bar" aria-label="翻頁">
+<button id="prev" type="button">◀ 上一頁</button>
+<button id="toc" type="button" class="mid"><span id="pn">1 / 20</span><small>目錄</small></button>
+<button id="next" type="button">下一頁 ▶</button>
+</nav>
+<script>
+(function(){
+var N=20,cur=1;
+var rm=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+var snd=false;
+var lv=document.getElementById("loveimg"),l0=document.querySelector("#p8 img");if(lv&&l0){lv.src=l0.src}
+var hv=document.getElementById("hatimg"),h0=document.querySelector("#p6 img");if(hv&&h0){hv.src=h0.src}
+var cv=document.getElementById("scarfimg"),c0=document.querySelector("#p7 img");if(cv&&c0){cv.src=c0.src}
+function bgPlay(on){var v=document.getElementById("bgv");if(!v)return;if(on&&(!rm||snd)){v.muted=!snd;v.volume=1;var q=v.play();if(q&&q.catch)q.catch(function(){if(snd){v.muted=true;snd=false;sbLabel();var r=v.play();if(r&&r.catch)r.catch(function(){})}})}else{v.pause()}}
+var sb=document.getElementById("snd");
+function sbLabel(){if(sb){sb.textContent=snd?"\ud83d\udd07 關聲音":"\ud83d\udd0a 開聲音";sb.setAttribute("aria-pressed",snd?"true":"false")}}
+if(sb){sb.onclick=function(){snd=!snd;sbLabel();var v=document.getElementById("bgv");if(v){v.muted=!snd;v.volume=1;if(snd){v.currentTime=0}}bgPlay(cur===1)}}
+var vopen=false,vb=document.getElementById("vbox"),vp=document.getElementById("vplayer"),vc=document.getElementById("vcap"),vlast=null;
+function openVid(n,btn){vlast=btn;vp.poster="assets/video-"+n+"-poster.jpg";vp.src="assets/video-"+n+".mp4";vc.textContent=btn.parentNode.querySelector("figcaption").textContent;vb.classList.add("on");vopen=true;var q=vp.play();if(q&&q.catch)q.catch(function(){});document.getElementById("vclose").focus()}
+function closeVid(){if(!vopen)return;vp.pause();vp.removeAttribute("src");vp.load();vb.classList.remove("on");vopen=false;if(vlast){vlast.focus();vlast=null}}
+var vcs=document.querySelectorAll(".vcard");for(var k=0;k<vcs.length;k++){(function(b){b.onclick=function(){openVid(b.getAttribute("data-v"),b)}})(vcs[k])}
+document.getElementById("vclose").onclick=closeVid;
+vb.addEventListener("click",function(e){if(e.target===vb)closeVid()});
+var popen=false,pb=document.getElementById("pbox"),pi=document.getElementById("pimg"),pc=document.getElementById("pcap"),plast=null;
+function openPic(btn){plast=btn;var im=btn.querySelector("img");pi.src=im.src;pi.alt=im.alt;pc.textContent=btn.parentNode.querySelector("figcaption").textContent;pb.classList.add("on");popen=true;document.getElementById("pclose").focus()}
+function closePic(){if(!popen)return;pb.classList.remove("on");popen=false;pi.removeAttribute("src");if(plast){try{plast.focus({preventScroll:true})}catch(e){plast.focus()}plast=null}}
+var pbs=document.querySelectorAll(".pbtn");for(var j=0;j<pbs.length;j++){(function(b){b.onclick=function(){openPic(b)}})(pbs[j])}
+pb.onclick=closePic;
+function show(n,fromHash){
+  n=Math.max(1,Math.min(N,n));cur=n;closeVid();closePic();
+  for(var i=1;i<=N;i++){document.getElementById("p"+i).classList.toggle("on",i===n)}
+  document.getElementById("pn").textContent=n+" / "+N;
+  document.getElementById("prev").disabled=(n===1);
+  document.getElementById("next").textContent=(n===N)?"回首頁 ⌂":"下一頁 ▶";
+  bgPlay(n===1);
+  document.title=document.getElementById("p"+n).getAttribute("data-title")+"｜LARRY 慶豐";
+  if(!fromHash&&location.hash!=="#p"+n){location.hash="p"+n}
+  document.getElementById("p"+n).scrollTop=0;
+}
+function fromHash(){var m=/^#p(\d+)$/.exec(location.hash);show(m?parseInt(m[1],10):1,true)}
+document.getElementById("prev").onclick=function(){show(cur-1)};
+document.getElementById("next").onclick=function(){show(cur===N?1:cur+1)};
+document.getElementById("toc").onclick=function(){show(2)};
+window.addEventListener("hashchange",fromHash);
+document.addEventListener("keydown",function(e){if(popen){if(e.key==="Escape")closePic();return}if(vopen){if(e.key==="Escape")closeVid();return}if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur===N?1:cur+1)});
+var x0=null;
+document.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",function(e){if(x0===null)return;if(vopen||popen){x0=null;return}var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>70){if(dx<0)show(cur===N?1:cur+1);else show(cur-1)}},{passive:true});
+fromHash();
+})();
+</script>
+</body>
+</html>
